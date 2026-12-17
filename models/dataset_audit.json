@@ -1,0 +1,112 @@
+{
+  "total_files": 800,
+  "subdirs": [
+    "(root)"
+  ],
+  "extensions": {
+    ".png": 800
+  },
+  "formats_and_modes": {
+    "PNG:RGB": 800
+  },
+  "corrupted_count": 0,
+  "corrupted": [],
+  "exact_file_duplicates_count": 0,
+  "exact_file_duplicates": [],
+  "near_or_thumb_pixel_duplicates_count": 0,
+  "near_or_thumb_pixel_duplicates": [],
+  "file_size_mb": {
+    "min": 1.546,
+    "max": 8.666,
+    "mean": 4.213,
+    "total_gb": 3.291
+  },
+  "width": {
+    "min": 1116,
+    "max": 2040,
+    "median": 2040
+  },
+  "height": {
+    "min": 648,
+    "max": 2040,
+    "median": 1356
+  },
+  "top_10_dimensions": [
+    [
+      "2040x1356",
+      429
+    ],
+    [
+      "1356x2040",
+      49
+    ],
+    [
+      "2040x1536",
+      48
+    ],
+    [
+      "2040x1368",
+      28
+    ],
+    [
+      "2040x1152",
+      20
+    ],
+    [
+      "2040x1224",
+      11
+    ],
+    [
+      "2040x1332",
+      10
+    ],
+    [
+      "2040x1344",
+      9
+    ],
+    [
+      "2040x1140",
+      9
+    ],
+    [
+      "2040x1260",
+      8
+    ]
+  ],
+  "unique_dimensions_count": 94,
+  "aspect_ratio_counts": {
+    "1.504": 429,
+    "0.665": 49,
+    "1.328": 48,
+    "1.491": 28,
+    "1.771": 20,
+    "1.667": 11,
+    "1.532": 10,
+    "1.518": 9,
+    "1.789": 9,
+    "1.619": 8
+  },
+  "brightness": {
+    "min": 27.82,
+    "max": 225.05,
+    "mean": 111.44
+  },
+  "contrast": {
+    "min": 18.49,
+    "max": 96.81,
+    "mean": 52.31
+  },
+  "saturation": {
+    "min": 0.0,
+    "max": 241.72,
+    "mean": 87.2
+  },
+  "has_ground_truth_labels": false,
+  "orientation": {
+    "landscape": 706,
+    "portrait": 87,
+    "square": 7
+  },
+  "near_grayscale_stored_as_rgb_count": 4,
+  "recommended_strategy": "Dataset is unlabeled across 800 general 2K RGB photographs. Use Unsupervised K-Means+PCA for visual grouping/labeling, and GroupShuffleSplit Image Quality & Degradation Regime Classification for zero-leakage supervised evaluation."
+}
