@@ -21,7 +21,7 @@ from utils.visualizations import (
     render_page_header,
 )
 
-st.set_page_config(page_title="Enhancement & Histograms · DSC4019", layout="wide")
+st.set_page_config(page_title="Enhancement & Histograms · VisionLab AI", layout="wide")
 render_page_header(
     "3. Image Enhancement & Histogram Processing",
     "Grayscale conversion, brightness, contrast, global histogram equalization, CLAHE, gamma correction, and RGB/Gray histograms.",

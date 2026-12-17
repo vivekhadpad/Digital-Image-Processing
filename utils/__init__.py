@@ -1,1 +1,1 @@
-"""Shared utility package for VisionLab AI (DSC4019)."""
+"""Shared utilities package for VisionLab AI."""

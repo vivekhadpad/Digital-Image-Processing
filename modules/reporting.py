@@ -1,4 +1,4 @@
-"""Module 15 (Backend): Session Analysis Reports, CSV Exports, and Full DSC4019 Project Report PDF."""
+"""Module 15 (Backend): Session Analysis Reports, CSV Exports, and System Benchmark PDF."""
 
 from __future__ import annotations
 
@@ -129,15 +129,15 @@ def build_session_pdf_report(
     temp_files: List[str] = []
     try:
         story: List[Any] = [
-            Paragraph("AI-Based Intelligent Image Processing and Analysis System", title_s),
+            Paragraph("VisionLab AI — Intelligent Image Processing and Analysis System", title_s),
             Paragraph(
-                f"Course: DSC4019 – Digital Image Processing | M.Tech Data Science | Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}",
+                f"Automated Processing & Quality Report | Generated: {time.strftime('%Y-%m-%d %H:%M:%S')}",
                 sub_s,
             ),
-            Paragraph("1. Project Overview & Input Image", h2_s),
+            Paragraph("1. Session Overview & Input Image", h2_s),
             Paragraph(
-                "This report summarizes an actual processing run executed inside the integrated DSC4019 Digital Image Processing platform. "
-                "All pixel metrics, feature vectors, and visualizations are computed directly from the selected image without simulated values.",
+                "This report documents an image-processing and quantitative analysis run executed in VisionLab AI. "
+                "All pixel fidelity metrics, extracted descriptors, and visualizations are computed directly from the selected input image.",
                 body_s,
             ),
             Spacer(1, 6),
@@ -245,8 +245,8 @@ def build_session_pdf_report(
 
         story.append(Paragraph("6. Conclusion", h2_s))
         default_conc = (
-            "The selected Digital Image Processing pipeline executed deterministically on the input photograph, "
-            "producing quantitative fidelity, sharpness, and feature measurements aligned with coursework theory."
+            "The selected image-processing pipeline executed deterministically on the input image, "
+            "producing quantitative fidelity, sharpness, feature, and latency measurements."
         )
         story.append(Paragraph(conclusion_text or default_conc, body_s))
 
@@ -262,18 +262,18 @@ def build_session_pdf_report(
                     pass
 
 
-def build_academic_project_report_pdf(
+def build_system_benchmark_report_pdf(
     output_pdf_path: str,
     audit: Dict[str, Any],
     experimental_rows: List[Dict[str, Any]],
     ml_results: Optional[Dict[str, Any]],
     screenshot_paths: List[Tuple[str, str]],
-    github_url: str = "Pending GitHub push (see README.md)",
-    streamlit_url: str = "Pending Streamlit Community Cloud deployment",
+    github_url: str = "https://github.com/vivekhadpad/Digital-Image-Processing",
+    streamlit_url: str = "Configured for Streamlit Community Cloud",
 ) -> str:
     """
-    Generate the complete DSC4019 Academic Project Report PDF covering all 14 submission sections
-    using strictly verified dataset numbers, experimental benchmarks, and real application screenshots.
+    Generate the standalone technical System & Benchmark Report PDF using verified
+    dataset metrics, measured algorithm benchmarks, and real output captures.
     """
     os.makedirs(os.path.dirname(output_pdf_path), exist_ok=True)
     styles = getSampleStyleSheet()
@@ -286,18 +286,16 @@ def build_academic_project_report_pdf(
 
     story: List[Any] = [
         Spacer(1, 2.2 * cm),
-        Paragraph("AI-Based Intelligent Image Processing and Analysis System", cover_title),
+        Paragraph("VisionLab AI — Intelligent Image Processing and Analysis System", cover_title),
         Paragraph(
-            "<b>Course:</b> DSC4019 – Digital Image Processing<br/>"
-            "<b>Program:</b> M.Tech Data Science<br/>"
-            "<b>Submission Deadline:</b> 18 December 2026<br/>"
-            "<b>Technology Stack:</b> Python, Streamlit, OpenCV, NumPy, Pandas, Plotly, scikit-learn, scikit-image, PyWavelets, ReportLab",
+            "<b>Document Type:</b> Technical Architecture &amp; Benchmark Report<br/>"
+            "<b>Core Stack:</b> Python, Streamlit, OpenCV, NumPy, Pandas, Plotly, scikit-learn, scikit-image, PyWavelets, ReportLab",
             cover_sub,
         ),
         Spacer(1, 1.5 * cm),
         Paragraph(
-            f"<b>GitHub Repository:</b> {github_url}<br/>"
-            f"<b>Live Application URL:</b> {streamlit_url}",
+            f"<b>Source Repository:</b> {github_url}<br/>"
+            f"<b>Deployment Target:</b> {streamlit_url}",
             cover_sub,
         ),
         PageBreak(),
@@ -305,40 +303,40 @@ def build_academic_project_report_pdf(
 
     sections = [
         (
-            "1. Abstract",
-            "This project presents an integrated, interactive Digital Image Processing (DIP) and feature-based analysis platform built for DSC4019 using Python and Streamlit. "
-            "The system unifies image acquisition, spatial enhancement, sharpening, linear and non-linear filtering, 2D Fourier frequency analysis, JPEG DCT and Haar wavelet compression, "
-            "threshold segmentation, multi-operator edge detection, morphological processing, color/shape/texture feature extraction, classical machine learning evaluation, and automated PDF/CSV reporting. "
-            "All algorithms were implemented modularly using OpenCV, NumPy, scikit-image, PyWavelets, and scikit-learn and verified on a real 800-image high-resolution PNG dataset.",
+            "1. Executive Summary",
+            "VisionLab AI is a standalone, modular image-processing and visual analytics platform built with Python and Streamlit. "
+            "It integrates image ingestion and content validation, spatial enhancement, sharpening, linear and non-linear filtering, "
+            "2D Fourier frequency analysis, JPEG DCT and Haar wavelet compression, threshold segmentation, multi-operator edge detection, "
+            "morphological processing, color/shape/texture feature extraction, leakage-free classical ML benchmarking, and automated PDF/CSV reporting.",
         ),
         (
-            "2. Problem Statement",
-            "Students and practitioners studying Digital Image Processing often work with fragmented scripts where spatial enhancement, spectral transforms, morphological cleaning, "
-            "feature engineering, and quantitative evaluation (MSE, PSNR, SSIM, sharpness, latency) are disconnected. Furthermore, unlabelled real-world photographic datasets are frequently "
-            "mishandled by fabricating semantic class labels or introducing train-test data leakage during feature scaling. There is a clear need for a unified, transparent, interactive platform "
-            "that demonstrates core DIP theory with verifiable metrics and honest machine learning evaluation.",
+            "2. Problem Context & Engineering Goals",
+            "Traditional image-processing workflows often rely on disconnected scripts that separate spatial filtering, spectral transforms, "
+            "feature engineering, and quantitative evaluation. Furthermore, unlabeled image collections are frequently evaluated improperly through "
+            "arbitrary labels or preprocessing leakage. VisionLab AI solves this by unifying 14 interactive processing workspaces with deterministic "
+            "metric tracking (MSE, PSNR, SSIM, Laplacian variance, Sobel edge strength, latency) and leakage-free machine learning pipelines.",
         ),
         (
-            "3. Objectives",
-            "1) Inspect and preserve the provided image dataset without altering original photographs.<br/>"
-            "2) Implement modular spatial, spectral (DFT/FFT), wavelet (Haar), segmentation, edge, and morphological pipelines with live parameter tuning.<br/>"
-            "3) Extract interpretable color (RGB/HSV/histograms), segmented shape (area, perimeter, aspect ratio, circularity, bounding box, extent, solidity), and GLCM texture features.<br/>"
-            "4) Evaluate classical ML models (KNN, SVM, Decision Tree, Random Forest) without data leakage or fabricated labels.<br/>"
-            "5) Provide reproducible quantitative metrics (MSE, PSNR, SSIM, Laplacian variance, Sobel edge strength, compression ratio, latency) and downloadable PDF/CSV reports.",
+            "3. System Capabilities",
+            "1) Validate and ingest JPG, JPEG, PNG, BMP, and TIFF images while preserving source repositories.<br/>"
+            "2) Apply spatial enhancement, sharpening, smoothing, 2D DFT/FFT filtering, JPEG DCT, and Haar Wavelet compression with live parameter tuning.<br/>"
+            "3) Perform threshold segmentation, edge extraction, and mathematical morphology with configurable structuring elements.<br/>"
+            "4) Extract color (RGB/HSV/histograms), segmented shape (area, perimeter, aspect ratio, circularity, bounding box, extent, solidity), and GLCM texture features.<br/>"
+            "5) Benchmark KNN, SVM, Decision Tree, and Random Forest models without data leakage and export reproducible PDF/CSV outputs.",
         ),
         (
-            "4. Dataset Inspection & Findings",
-            f"Inspection of the project's <code>Dataset/</code> directory identified <b>{audit.get('total_files', 800)}</b> PNG images (<code>0001.png</code>–<code>0800.png</code>), "
-            f"stored in a single flat folder with <b>0 corrupted files</b>, <b>0 SHA-256 exact duplicates</b>, and <b>0 thumbnail duplicates</b>. "
-            f"Total dataset size is <b>{audit.get('file_size_mb', {}).get('total_gb', 3.291)} GB</b> across 94 unique 2K resolutions (median 2040x1356 px; 706 landscape, 87 portrait, 7 square; 4 near-grayscale stored as RGB). "
-            "Crucially, the dataset contains <b>no ground-truth class labels</b>. In strict adherence to academic integrity, no artificial semantic classes were fabricated. "
-            "Instead, the platform offers unsupervised K-Means + PCA visual clustering, an interactive user labeling studio, and a zero-leakage Image Quality & Degradation Regime benchmark split by source image ID.",
+            "4. Dataset Profile & Integrity Audit",
+            f"Inspection of the bundled dataset repository identified <b>{audit.get('total_files', 800)}</b> PNG images (<code>0001.png</code>–<code>0800.png</code>), "
+            f"with <b>0 corrupted files</b>, <b>0 SHA-256 exact duplicates</b>, and <b>0 thumbnail duplicates</b>. "
+            f"Total dataset volume is <b>{audit.get('file_size_mb', {}).get('total_gb', 3.291)} GB</b> across 94 resolutions (median 2040x1356 px; 706 landscape, 87 portrait, 7 square; 4 near-grayscale stored as RGB). "
+            "Because the source image collection contains <b>no ground-truth class labels</b>, no synthetic semantic labels are assumed. "
+            "Instead, the platform provides unsupervised K-Means + PCA visual clustering, an interactive Labeling Studio for user-defined classes, and a zero-leakage Image Quality & Degradation Regime benchmark split by source image ID.",
         ),
         (
-            "5. System Architecture & Proposed Methodology",
-            "The application follows a layered architecture: (a) <b>utils/</b> provides image content validation (Pillow header verification), session state management, Plotly visualizations, and metric computation; "
-            "(b) <b>modules/</b> encapsulates 15 single-responsibility Python modules covering each DIP stage; and (c) <b>app.py + pages/</b> exposes a 15-view dark-themed Streamlit web dashboard. "
-            "For cloud compatibility on Streamlit Community Cloud, 24 representative web-sized photographs from the dataset are bundled in <code>samples/</code> alongside precomputed audit and feature files in <code>models/</code>, while the 3.29 GB raw <code>Dataset/</code> folder is excluded via <code>.gitignore</code>.",
+            "5. Technical Architecture",
+            "The codebase follows a three-layer separation: (a) <b>utils/</b> handles binary header verification, session state management, Plotly visualizations, and metric computation; "
+            "(b) <b>modules/</b> encapsulates 15 focused Python processing modules; and (c) <b>app.py + pages/</b> renders a 15-view dark-themed Streamlit interface. "
+            "For lightweight cloud deployment, 24 representative web-sized photographs from the dataset are packaged in <code>samples/</code> alongside precomputed audit and feature files in <code>models/</code>, while the 3.29 GB raw <code>Dataset/</code> folder is excluded via <code>.gitignore</code>.",
         ),
     ]
 
@@ -419,7 +417,7 @@ def build_academic_project_report_pdf(
             "<b>Limitations:</b> (1) The supplied 800-image dataset lacks semantic class labels, so supervised object categorization requires user-provided labels via the Labeling Studio; "
             "(2) Contour shape features depend on Otsu binarization, which assumes separable foreground/background intensity modes; "
             "(3) On Streamlit Community Cloud, uploaded files reside in temporary session memory rather than permanent storage.<br/>"
-            "<b>Conclusion:</b> The developed DSC4019 platform integrates 15 modular DIP and ML components into a cohesive Streamlit application with verified metrics and reproducible PDF/CSV outputs.<br/>"
+            "<b>Conclusion:</b> VisionLab AI unifies 15 modular image-processing and ML components inside an interactive Streamlit platform with reproducible quantitative metrics and PDF/CSV reporting.<br/>"
             "<b>Future Scope:</b> Multi-level wavelet packet compression, interactive ROI polygon selection for shape descriptors, and semi-supervised active learning for semantic dataset annotation.<br/>"
             "<b>References:</b> [1] R. C. Gonzalez & R. E. Woods, <i>Digital Image Processing</i>, 4th Ed., Pearson; [2] OpenCV Documentation (opencv.org); [3] scikit-image & PyWavelets Documentation; [4] scikit-learn User Guide.",
             body_s,

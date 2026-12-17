@@ -10,7 +10,7 @@ from modules.reporting import evaluation_history_to_csv_bytes
 from utils.image_utils import init_session_state
 from utils.visualizations import render_metrics_panel, render_page_header
 
-st.set_page_config(page_title="Evaluation · DSC4019", layout="wide")
+st.set_page_config(page_title="Evaluation · VisionLab AI", layout="wide")
 init_session_state()
 
 render_page_header(

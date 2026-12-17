@@ -96,8 +96,9 @@ def init_session_state() -> None:
         if k not in st.session_state:
             st.session_state[k] = v
 
-    # Auto-load the first curated sample on first visit so pages are immediately testable
-    if st.session_state["active_image_id"] is None:
+    # Auto-load the first curated sample once on first visit so pages are immediately testable
+    if st.session_state["active_image_id"] is None and not st.session_state.get("_autoload_attempted"):
+        st.session_state["_autoload_attempted"] = True
         samples = list_sample_images(limit=1)
         if samples:
             try:
@@ -108,7 +109,8 @@ def init_session_state() -> None:
 
 def load_bytes_into_session(raw_bytes: bytes, filename: str, source: str = "upload") -> Dict[str, Any]:
     """Validate uploaded/selected bytes, register in session_state, and set active."""
-    init_session_state()
+    if "images_registry" not in st.session_state:
+        st.session_state["images_registry"] = {}
     bgr, meta = validate_and_decode_image(raw_bytes, filename)
     work_bgr = resize_for_working(bgr, max_dim=1280)
     image_id = uuid.uuid4().hex[:10]

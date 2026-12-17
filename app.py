@@ -1,7 +1,6 @@
 ﻿"""
-AI-Based Intelligent Image Processing and Analysis System
-Course: DSC4019 – Digital Image Processing (M.Tech Data Science)
-Main Entry Point: streamlit run app.py
+VisionLab AI — Intelligent Image Processing and Analysis System
+Entry Point: streamlit run app.py
 """
 
 from __future__ import annotations
@@ -17,7 +16,7 @@ from utils.image_utils import MODELS_DIR, init_session_state, list_sample_images
 from utils.visualizations import render_page_header
 
 st.set_page_config(
-    page_title="DSC4019 · AI Image Processing System",
+    page_title="VisionLab AI · Intelligent Image Processing System",
     page_icon="🔬",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -26,8 +25,8 @@ st.set_page_config(
 init_session_state()
 
 render_page_header(
-    "AI-Based Intelligent Image Processing and Analysis System",
-    "DSC4019 – Digital Image Processing · M.Tech Data Science Integrated Platform",
+    "VisionLab AI — Intelligent Image Processing & Analysis System",
+    "Standalone Computer Vision Workbench · Spatial & Frequency Filtering, Compression, Feature Extraction, and Classical ML",
 )
 
 audit = load_verified_audit()

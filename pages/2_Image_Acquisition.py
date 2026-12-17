@@ -16,7 +16,7 @@ from utils.image_utils import (
 from utils.validators import ImageValidationError
 from utils.visualizations import render_page_header
 
-st.set_page_config(page_title="Image Acquisition · DSC4019", layout="wide")
+st.set_page_config(page_title="Image Acquisition · VisionLab AI", layout="wide")
 init_session_state()
 
 render_page_header(

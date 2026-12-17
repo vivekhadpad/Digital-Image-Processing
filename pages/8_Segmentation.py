@@ -16,7 +16,7 @@ from utils.image_utils import record_processing_run, require_active_record
 from utils.metrics import compute_evaluation_metrics
 from utils.visualizations import render_before_after, render_metrics_panel, render_page_header
 
-st.set_page_config(page_title="Segmentation · DSC4019", layout="wide")
+st.set_page_config(page_title="Segmentation · VisionLab AI", layout="wide")
 render_page_header(
     "8. Image Segmentation & Thresholding",
     "Global, Binary, Inverse Binary, Otsu automatic, Adaptive Mean, and Adaptive Gaussian thresholding.",

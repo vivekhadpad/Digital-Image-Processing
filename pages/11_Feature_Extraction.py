@@ -11,7 +11,7 @@ from modules.reporting import features_to_csv_bytes
 from utils.image_utils import bgr_to_rgb, require_active_record
 from utils.visualizations import render_page_header
 
-st.set_page_config(page_title="Feature Extraction · DSC4019", layout="wide")
+st.set_page_config(page_title="Feature Extraction · VisionLab AI", layout="wide")
 render_page_header(
     "11. Feature Extraction (Color, Shape & GLCM Texture)",
     "Extract RGB/HSV color descriptors, segmented contour shape geometry (Extent, Solidity, Circularity), and GLCM texture features.",

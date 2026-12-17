@@ -9,7 +9,7 @@ from utils.image_utils import record_processing_run, require_active_record
 from utils.metrics import compute_evaluation_metrics
 from utils.visualizations import render_before_after, render_metrics_panel, render_page_header
 
-st.set_page_config(page_title="Morphology · DSC4019", layout="wide")
+st.set_page_config(page_title="Morphology · VisionLab AI", layout="wide")
 render_page_header(
     "10. Morphological Image Processing",
     "Erosion, Dilation, Opening, and Closing with Rectangular, Elliptical, and Cross-shaped structuring elements.",

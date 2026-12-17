@@ -1,114 +1,107 @@
-# AI-Based Intelligent Image Processing and Analysis System
+# VisionLab AI — Intelligent Image Processing & Analysis System
 
-**Course Code:** DSC4019 – Digital Image Processing  
-**Program:** M.Tech Data Science  
-**Submission Deadline:** 18 December 2026  
-**Interface:** Streamlit (`streamlit run app.py`)  
-**Stack:** Python · Streamlit · OpenCV · NumPy · Pandas · Matplotlib · Plotly · scikit-learn · scikit-image · PyWavelets · Pillow · ReportLab
+**VisionLab AI** is a standalone, modular computer vision and image-processing workbench built with **Python** and **Streamlit**. It unifies spatial enhancement, sharpening, linear/non-linear filtering, 2D Fourier spectral analysis, JPEG DCT & Haar Wavelet compression, thresholding segmentation, edge detection, mathematical morphology, quantitative feature extraction, classical machine learning, and automated PDF/CSV reporting inside a single interactive dark-themed interface.
 
 ---
 
-## 1. Project Overview
+## Application Previews
 
-This repository provides a complete, modular Digital Image Processing (DIP) and classical machine learning platform built with **Streamlit**. Users can explore the project's image dataset, upload single or multiple photographs (`JPG, JPEG, PNG, BMP, TIFF`), apply spatial and frequency-domain algorithms with live parameter controls, inspect quantitative image quality metrics, extract color/shape/texture features, run leakage-free classical ML evaluations, and export PDF analysis reports and CSV tables.
+| Main Analytics Dashboard | Image Enhancement & Histograms |
+|---|---|
+| ![Main Dashboard](assets/screenshots/dashboard.png) | ![Image Enhancement](assets/screenshots/image_enhancement.png) |
+
+| JPEG DCT & Haar Wavelet Compression | Feature Extraction & Contour Geometry |
+|---|---|
+| ![Image Compression](assets/screenshots/image_compression.png) | ![Feature Extraction](assets/screenshots/feature_extraction.png) |
 
 ---
 
-## 2. Project Architecture
+## Core Capabilities & Workflow
+
+1. **Workspace Dashboard (`app.py`)**
+   - Displays dataset inventory statistics, top resolution distributions, saturation vs. GLCM texture contrast scatter plots, active session counts, and processing run history.
+2. **Dataset Explorer (`pages/1_Dataset_Explorer.py`)**
+   - Scans local image folders to report format counts, dimensions, channel modes, file size distributions, header-level corruption checks, and SHA-256 duplicate detection.
+3. **Image Acquisition (`pages/2_Image_Acquisition.py`)**
+   - Supports single and multi-file uploads (`JPG`, `JPEG`, `PNG`, `BMP`, `TIFF`) with `Pillow.verify()` binary content validation, dimension/size enforcement, and sample image selection.
+4. **Spatial Enhancement & Histograms (`pages/3_Image_Enhancement.py`)**
+   - ITU-R BT.601 grayscale conversion, brightness shift, centered contrast gain, YCrCb global histogram equalization, CLAHE, power-law gamma correction, and side-by-side RGB/luminance Plotly histograms.
+5. **Sharpening (`pages/4_Image_Sharpening.py`)**
+   - Laplacian second-order sharpening, unsharp masking, high-boost filtering, and Sobel gradient sharpening with live sharpness tracking.
+6. **Spatial Filtering (`pages/5_Spatial_Filtering.py`)**
+   - Mean (box), Gaussian, non-linear Median, and edge-preserving Bilateral filters with adjustable kernel sizes and sigmas.
+7. **Frequency Domain Analysis (`pages/6_Frequency_Analysis.py`)**
+   - 2D DFT (`cv2.dft`), 2D FFT (`np.fft.fft2`), log-magnitude spectrum visualization, Ideal/Gaussian/Butterworth low-pass and high-pass filtering, and Inverse FFT reconstruction.
+8. **Image Compression & Wavelets (`pages/7_Image_Compression.py`)**
+   - Real JPEG DCT quality scaling (`5–95`) with buffer vs. compressed byte ratios, plus 2D Haar Discrete Wavelet Transform (`PyWavelets`) displaying `LL`, `LH`, `HL`, and `HH` sub-bands with detail thresholding and inverse reconstruction.
+9. **Segmentation, Edge Detection & Morphology (`pages/8`–`10`)**
+   - Thresholding: Global, Binary, Inverse Binary, Otsu automatic, Adaptive Mean, and Adaptive Gaussian.
+   - Edge operators: Sobel, Prewitt, Roberts Cross, Laplacian (with optional LoG smoothing), and Canny hysteresis detection.
+   - Morphology: Erosion, Dilation, Opening, and Closing using Rectangular, Elliptical, or Cross structuring elements.
+10. **Feature Extraction (`pages/11_Feature_Extraction.py`)**
+    - Extracts RGB/HSV statistics and 16-bin color histograms, Otsu-segmented contour geometry (area, perimeter, aspect ratio, circularity, bounding box, extent, solidity), and 32-level GLCM texture descriptors (contrast, homogeneity, energy, correlation, dissimilarity) with CSV export.
+11. **Classical Machine Learning (`pages/12_Machine_Learning.py`)**
+    - Includes K-Means + 2D PCA visual exploration, an interactive labeling studio (`models/custom_labels.csv`), and leakage-free comparison of **K-Nearest Neighbours**, **Support Vector Machine**, **Decision Tree**, and **Random Forest** using scikit-learn `Pipeline(StandardScaler)` and `GroupShuffleSplit` on source image IDs.
+12. **Quality Evaluation & Reporting (`pages/13`–`14`)**
+    - Tracks MSE, PSNR, SSIM, Variance of Laplacian sharpness, Sobel edge strength, dimensions, file size, compression ratio, and execution latency. Exports session PDFs, feature/evaluation CSVs, and processed PNGs.
+
+---
+
+## Technical Architecture
 
 ```text
-Digital Image Processing/
-├── app.py                          # Main Streamlit Dashboard (Module 1)
-├── requirements.txt                # Cloud & local dependencies
-├── README.md
+Digital-Image-Processing/
+├── app.py                          # Main dashboard & session initialization
+├── requirements.txt                # Python package dependencies
 ├── .gitignore
-├── .streamlit/
-│   └── config.toml                 # Dark theme & upload limit config
-├── modules/
-│   ├── __init__.py
-│   ├── acquisition.py              # Image upload & decoding helpers
-│   ├── classification.py           # K-Means/PCA, Labeling, KNN/SVM/DT/RF
-│   ├── compression.py              # JPEG DCT & PyWavelets Haar DWT
-│   ├── dataset_analysis.py         # Directory audit, invalid & duplicate checks
-│   ├── edge_detection.py           # Sobel, Prewitt, Roberts, Laplacian, Canny
-│   ├── enhancement.py              # Grayscale, Brightness, Contrast, HE, CLAHE, Gamma
-│   ├── evaluation.py               # Quality & performance metric bridge
-│   ├── feature_extraction.py       # RGB/HSV, Shape (Extent/Solidity), GLCM Texture
-│   ├── frequency.py                # 2D DFT, 2D FFT, LPF/HPF, IFFT reconstruction
-│   ├── morphology.py               # Erosion, Dilation, Opening, Closing
-│   ├── preprocessing.py            # Color space & histogram utilities
-│   ├── reporting.py                # Session & Academic PDF + CSV reports
-│   ├── segmentation.py             # Global, Binary, Inverse, Otsu, Adaptive
-│   ├── sharpening.py               # Laplacian, Unsharp Mask, High-Boost, Sobel
-│   └── spatial_filtering.py        # Mean, Gaussian, Median, Bilateral
-├── utils/
-│   ├── image_utils.py              # Cloud-safe paths & session state management
-│   ├── metrics.py                  # MSE, PSNR, SSIM, Sharpness, Edge Strength
-│   ├── validators.py               # Binary header & dimension validation
-│   └── visualizations.py           # Dark CSS, Plotly charts, before/after UI
-├── pages/
-│   ├── 1_Dataset_Explorer.py
-│   ├── 2_Image_Acquisition.py
-│   ├── 3_Image_Enhancement.py
-│   ├── 4_Image_Sharpening.py
-│   ├── 5_Spatial_Filtering.py
-│   ├── 6_Frequency_Analysis.py
-│   ├── 7_Image_Compression.py
-│   ├── 8_Segmentation.py
-│   ├── 9_Edge_Detection.py
-│   ├── 10_Morphology.py
-│   ├── 11_Feature_Extraction.py
-│   ├── 12_Machine_Learning.py
-│   ├── 13_Evaluation.py
-│   └── 14_Reports.py
-├── samples/                        # 24 curated web-sized PNG samples for cloud demo
-├── models/                         # Verified dataset_audit.json, dataset_features.csv, trained pipeline
-├── outputs/                        # Temporary processed PNG outputs
-└── reports/                        # Generated PDF reports & experimental figures
+├── .streamlit/config.toml          # Dark theme & server upload settings
+├── assets/screenshots/             # Live UI screenshots
+├── modules/                        # 15 modular CV, ML, and reporting backends
+├── utils/                          # Validators, metrics, Plotly visuals, session helpers
+├── pages/                          # 14 interactive Streamlit views
+├── samples/                        # 24 curated sample PNGs for instant cloud/local demo
+├── models/                         # Precomputed dataset audit, feature table & trained pipeline
+├── outputs/                        # Temporary processed image outputs
+└── reports/                        # Generated PDF reports (incl. System_Benchmark_Report.pdf)
 ```
 
----
-
-## 3. Dataset Inspection Summary
-
-- **Original Dataset (`Dataset/`):** 800 PNG (`RGB`, 3-channel) high-resolution photographs (`0001.png`–`0800.png`), totaling **3.291 GB** across 94 resolutions (median `2040×1356`, 706 landscape, 87 portrait, 7 square).
-- **Integrity:** 0 corrupted images, 0 exact SHA-256 duplicates, 0 thumbnail pixel duplicates.
-- **Label Status:** No ground-truth semantic class labels exist in the directory. Accordingly, the ML module does **not** fabricate classes or accuracy scores; instead it offers:
-  1. Unsupervised **K-Means + 2D PCA** visual clustering (`models/dataset_features.csv`),
-  2. An interactive **Labeling Studio** (`models/custom_labels.csv`) to train supervised models on user-verified semantic classes, and
-  3. A zero-leakage **Image Quality & Degradation Regime** classification benchmark split strictly by source image ID (`GroupShuffleSplit`).
-- **Cloud Storage Strategy:** The raw 3.291 GB `Dataset/` folder is excluded from Git via `.gitignore`. Curated web-sized photographs from your dataset (`samples/`) and precomputed analytics (`models/`) ensure full cloud functionality on Streamlit Community Cloud.
+**Technology Stack:** Python, Streamlit, OpenCV (`opencv-python-headless`), NumPy, Pandas, Plotly, Matplotlib, scikit-learn, scikit-image, PyWavelets, Pillow, ReportLab.
 
 ---
 
-## 4. Local Installation & Execution
+## Dataset Profile & Verified Benchmarks
+
+- **Source Image Collection:** 800 `PNG:RGB` photographs (`0001.png`–`0800.png`, 3.291 GB across 94 resolutions up to `2040×1356`, 0 corrupted files, 0 exact SHA-256 duplicates).
+- **Cloud Storage Design:** To keep the repository lightweight and compatible with GitHub and Streamlit Community Cloud, the raw 3.291 GB `Dataset/` folder is excluded via `.gitignore`. Twenty-four representative web-sized samples (`samples/`) and precomputed feature/audit artifacts (`models/`) are bundled directly in the repository.
+- **Measured ML Regime Benchmark (24 source images, `GroupShuffleSplit` 75/25 hold-out):**
+  - Random Forest: Accuracy `0.8000`, Macro F1 `0.7986`
+  - Decision Tree: Accuracy `0.8000`, Macro F1 `0.7887`
+  - K-Nearest Neighbours: Accuracy `0.7333`, Macro F1 `0.7275`
+  - Support Vector Machine: Accuracy `0.7333`, Macro F1 `0.7207`
+
+---
+
+## Installation & Local Usage
 
 ```bash
-# 1. Install dependencies
+git clone https://github.com/vivekhadpad/Digital-Image-Processing.git
+cd Digital-Image-Processing
 pip install -r requirements.txt
-
-# 2. Run the Streamlit application
 streamlit run app.py
 ```
 
-Open `http://localhost:8501` in your browser.
+Open `http://localhost:8501` in your browser. Load a sample image from `samples/` or upload `JPG`/`PNG`/`BMP`/`TIFF` files in **Image Acquisition**, run operations across the sidebar modules, and export CSV or PDF reports from **Reports**.
+
+## Streamlit Community Cloud Deployment
+
+1. Open [share.streamlit.io](https://share.streamlit.io/) and sign in with GitHub.
+2. Select repository **`vivekhadpad/Digital-Image-Processing`**, branch **`main`**, and entry point **`app.py`**.
+3. Deploy and verify file upload, image processing, and downloads on the live URL.
 
 ---
 
-## 5. GitHub & Streamlit Community Cloud Deployment
+## Known Limitations
 
-1. **Initialize & Push to GitHub:**
-   ```bash
-   git init
-   git branch -M main
-   git add .
-   git commit -m "Complete DSC4019 Streamlit Digital Image Processing System"
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
-   *(Verify `.gitignore` excludes `Dataset/`, `.venv/`, `__pycache__/`, and secrets.)*
-
-2. **Deploy on Streamlit Community Cloud:**
-   - Visit [share.streamlit.io](https://share.streamlit.io/) and sign in with GitHub.
-   - Click **New app**, select your repository, branch `main`, and main file path `app.py`.
-   - Click **Deploy!** and verify image upload, processing modules, and PDF/CSV downloads on the live URL.
+- **Unlabeled Source Dataset:** The bundled image collection contains no ground-truth semantic class labels. Supervised semantic classification requires user-supplied labels via the built-in Labeling Studio (`models/custom_labels.csv`); the default benchmark classifies controlled image-quality/degradation regimes (`Clean Original`, `Gaussian Blur`, `Additive Noise`, `JPEG Compression`, `Low Contrast`) rather than open-world object categories.
+- **Segmentation Dependency for Shape Features:** Contour geometry descriptors (`area`, `perimeter`, `extent`, `solidity`, `circularity`) rely on global Otsu binarization, which performs best when foreground subjects contrast cleanly with the background.
+- **Ephemeral Cloud Session Storage:** When hosted on Streamlit Community Cloud, uploaded images and session runs live in memory/temporary disk for the active session.

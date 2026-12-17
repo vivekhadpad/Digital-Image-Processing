@@ -1,1 +1,1 @@
-"""Core Digital Image Processing modules for DSC4019 Mini Project."""
+"""Core Digital Image Processing and Computer Vision modules for VisionLab AI."""

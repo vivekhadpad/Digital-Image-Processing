@@ -17,7 +17,7 @@ from modules.classification import (
 from utils.image_utils import DATASET_DIR, MODELS_DIR, SAMPLES_DIR, list_sample_images, require_active_record
 from utils.visualizations import plot_confusion_matrix, plot_ml_comparison, render_page_header
 
-st.set_page_config(page_title="Machine Learning · DSC4019", layout="wide")
+st.set_page_config(page_title="Machine Learning · VisionLab AI", layout="wide")
 render_page_header(
     "12. Machine Learning Analysis & Dataset Audit",
     "Honest label verification, unsupervised K-Means + PCA visual exploration, and leakage-free KNN / SVM / Decision Tree / Random Forest evaluation.",

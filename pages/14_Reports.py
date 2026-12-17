@@ -1,4 +1,4 @@
-﻿"""Page 14: Report Generation (Session PDF, Academic Report PDF, and CSV Exports)."""
+﻿"""Page 14: Report Generation (Session PDF, System Benchmark PDF, and CSV Exports)."""
 
 from __future__ import annotations
 
@@ -15,10 +15,10 @@ from modules.reporting import (
 from utils.image_utils import REPORTS_DIR, encode_png_bytes, require_active_record
 from utils.visualizations import render_page_header
 
-st.set_page_config(page_title="Reports & Export · DSC4019", layout="wide")
+st.set_page_config(page_title="Reports & Export · VisionLab AI", layout="wide")
 render_page_header(
     "14. Report Generation & Exports",
-    "Generate downloadable DSC4019 PDF analysis reports from actual session runs, export feature/evaluation CSVs, and download processed images.",
+    "Generate downloadable PDF analysis reports from live session runs, export feature and evaluation CSVs, and download processed images.",
 )
 
 rec = require_active_record("Reports")
@@ -34,14 +34,14 @@ c1, c2 = st.columns(2)
 with c1:
     st.subheader("1. Session Analysis PDF Report")
     conclusion_input = st.text_area(
-        "Optional Conclusion Note for Report",
+        "Summary Note for Report",
         value=(
-            "All spatial, spectral, feature, and evaluation computations reported above were generated directly "
-            "from the uploaded/selected photograph using the DSC4019 Streamlit platform."
+            "All spatial, spectral, feature, and evaluation metrics in this report were computed directly "
+            "from the selected image using the VisionLab AI processing pipeline."
         ),
     )
     if st.button("Generate Session PDF Report", type="primary"):
-        pdf_name = f"DSC4019_Session_Report_{rec['image_id']}_{int(time.time())}.pdf"
+        pdf_name = f"VisionLab_Session_Report_{rec['image_id']}_{int(time.time())}.pdf"
         pdf_path = os.path.join(REPORTS_DIR, pdf_name)
         build_session_pdf_report(
             output_pdf_path=pdf_path,
@@ -66,19 +66,19 @@ with c1:
         )
 
 with c2:
-    st.subheader("2. Complete Academic Project Report & CSV Exports")
-    acad_pdf = os.path.join(REPORTS_DIR, "DSC4019_Project_Report.pdf")
-    if os.path.exists(acad_pdf):
-        with open(acad_pdf, "rb") as fp:
+    st.subheader("2. System Benchmark Report & CSV Exports")
+    bench_pdf = os.path.join(REPORTS_DIR, "System_Benchmark_Report.pdf")
+    if os.path.exists(bench_pdf):
+        with open(bench_pdf, "rb") as fp:
             st.download_button(
-                label="Download Full DSC4019 Academic Project Report (PDF)",
+                label="Download System Technical & Benchmark Report (PDF)",
                 data=fp.read(),
-                file_name="DSC4019_Project_Report.pdf",
+                file_name="System_Benchmark_Report.pdf",
                 mime="application/pdf",
                 type="primary",
             )
     else:
-        st.info("Full project report PDF will appear here once generated in `reports/DSC4019_Project_Report.pdf`.")
+        st.info("System benchmark report PDF will appear here once generated at `reports/System_Benchmark_Report.pdf`.")
 
     if features_map:
         all_rows = [{"image_id": iid, "filename": val["filename"], **val["flat"]} for iid, val in features_map.items()]

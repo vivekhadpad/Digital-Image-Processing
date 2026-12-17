@@ -14,7 +14,7 @@ from utils.image_utils import record_processing_run, require_active_record
 from utils.metrics import compute_evaluation_metrics
 from utils.visualizations import render_before_after, render_metrics_panel, render_page_header
 
-st.set_page_config(page_title="Spatial Filtering · DSC4019", layout="wide")
+st.set_page_config(page_title="Spatial Filtering · VisionLab AI", layout="wide")
 render_page_header(
     "5. Spatial Domain Filtering",
     "Mean box filtering, Gaussian smoothing, non-linear Median filtering, and edge-preserving Bilateral filtering.",

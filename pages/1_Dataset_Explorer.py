@@ -15,7 +15,7 @@ from utils.image_utils import (
 )
 from utils.visualizations import render_page_header
 
-st.set_page_config(page_title="Dataset Explorer · DSC4019", layout="wide")
+st.set_page_config(page_title="Dataset Explorer · VisionLab AI", layout="wide")
 init_session_state()
 
 render_page_header(

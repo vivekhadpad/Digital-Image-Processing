@@ -10,7 +10,7 @@ from utils.image_utils import bgr_to_rgb, encode_png_bytes, record_processing_ru
 from utils.metrics import compute_evaluation_metrics
 from utils.visualizations import render_before_after, render_metrics_panel, render_page_header
 
-st.set_page_config(page_title="Image Compression · DSC4019", layout="wide")
+st.set_page_config(page_title="Image Compression · VisionLab AI", layout="wide")
 render_page_header(
     "7. Image Compression & Wavelet Transform",
     "JPEG DCT lossy compression with file-size rate-distortion metrics, plus 2D Haar Discrete Wavelet Transform (LL, LH, HL, HH).",

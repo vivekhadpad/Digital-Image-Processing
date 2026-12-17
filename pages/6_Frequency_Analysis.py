@@ -13,7 +13,7 @@ from utils.image_utils import bgr_to_rgb, encode_png_bytes, record_processing_ru
 from utils.metrics import compute_evaluation_metrics
 from utils.visualizations import render_before_after, render_metrics_panel, render_page_header
 
-st.set_page_config(page_title="Frequency Analysis · DSC4019", layout="wide")
+st.set_page_config(page_title="Frequency Analysis · VisionLab AI", layout="wide")
 render_page_header(
     "6. Frequency Domain Analysis",
     "2D Discrete Fourier Transform (DFT), Fast Fourier Transform (FFT), magnitude spectrum, low/high-pass filtering, and Inverse FFT reconstruction.",

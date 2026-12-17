@@ -14,7 +14,7 @@ from utils.image_utils import record_processing_run, require_active_record
 from utils.metrics import compute_evaluation_metrics
 from utils.visualizations import render_before_after, render_metrics_panel, render_page_header
 
-st.set_page_config(page_title="Image Sharpening · DSC4019", layout="wide")
+st.set_page_config(page_title="Image Sharpening · VisionLab AI", layout="wide")
 render_page_header(
     "4. Image Sharpening",
     "Laplacian sharpening, Unsharp masking, High-boost filtering, and Sobel gradient-based sharpening.",
