@@ -1,0 +1,36 @@
+{
+  "task_mode": "dip_quality_regime",
+  "task_title": "Image Quality & Degradation Regime Classification",
+  "best_model": "Random Forest",
+  "feature_keys": [
+    "std_r",
+    "std_g",
+    "std_b",
+    "hsv_sat_std",
+    "hsv_val_std",
+    "glcm_contrast",
+    "glcm_homogeneity",
+    "glcm_energy",
+    "glcm_correlation",
+    "glcm_dissimilarity",
+    "laplacian_variance",
+    "canny_edge_density_pct",
+    "high_freq_energy_ratio",
+    "noise_mad_sigma"
+  ],
+  "class_names": [
+    "Clean Original",
+    "Gaussian Blur",
+    "Additive Noise",
+    "JPEG Compression",
+    "Low Contrast"
+  ],
+  "source_images_total": 24,
+  "train_source_images": 18,
+  "test_source_images": 6,
+  "train_samples": 90,
+  "test_samples": 30,
+  "leakage_prevention": "GroupShuffleSplit on source image IDs prior to regime generation; StandardScaler fit strictly on train fold inside Pipeline.",
+  "scope_limitation": "Trained on 18 source photos across 5 image-quality regimes; does not classify semantic object categories.",
+  "trained_at": "2026-12-21 16:47:52"
+}

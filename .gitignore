@@ -1,0 +1,22 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.log
+*.tmp
+*.bak
+.env
+.DS_Store
+Thumbs.db
+outputs/*
+!outputs/.gitkeep
+reports/*
+!reports/.gitkeep
+!reports/System_Benchmark_Report.pdf
+# Raw 3.29 GB Dataset (800 x 2K PNGs) exceeds GitHub 100 MB/file & repo size limits.
+# Curated samples & precomputed dataset analytics are included in samples/ and models/.
+Dataset/
+dataset/
+.streamlit/secrets.toml
