@@ -20,29 +20,29 @@ A modular digital image processing and computer vision web application built wit
 
 1. **Workspace Dashboard (`app.py`)**
    - Displays dataset inventory statistics, top resolution distributions, saturation vs. GLCM texture contrast scatter plots, active session counts, and processing run history.
-2. **Dataset Explorer (`pages/1_Dataset_Explorer.py`)**
-   - Scans local image folders to report format counts, dimensions, channel modes, file size distributions, header-level corruption checks, and SHA-256 duplicate detection.
-3. **Image Acquisition (`pages/2_Image_Acquisition.py`)**
-   - Supports single and multi-file uploads (`JPG`, `JPEG`, `PNG`, `BMP`, `TIFF`) with `Pillow.verify()` binary content validation, dimension/size enforcement, and sample image selection.
-4. **Spatial Enhancement & Histograms (`pages/3_Image_Enhancement.py`)**
-   - ITU-R BT.601 grayscale conversion, brightness shift, centered contrast gain, YCrCb global histogram equalization, CLAHE, power-law gamma correction, and side-by-side RGB/luminance Plotly histograms.
-5. **Sharpening (`pages/4_Image_Sharpening.py`)**
-   - Laplacian second-order sharpening, unsharp masking, high-boost filtering, and Sobel gradient sharpening with live sharpness tracking.
-6. **Spatial Filtering (`pages/5_Spatial_Filtering.py`)**
-   - Mean (box), Gaussian, non-linear Median, and edge-preserving Bilateral filters with adjustable kernel sizes and sigmas.
-7. **Frequency Domain Analysis (`pages/6_Frequency_Analysis.py`)**
+2. **Dataset Explorer (`views/dataset_explorer.py`)**
+   - Scans local image folders to report format counts, dimensions, channel modes, file size distributions, header-level corruption checks, and SHA-256 duplicate detection, with one-click studio loading.
+3. **Image Acquisition (`views/image_acquisition.py`)**
+   - Supports single and multi-file uploads (`JPG`, `JPEG`, `PNG`, `BMP`, `TIFF`) with `Pillow.verify()` binary content validation, dimension/size enforcement, pipeline reset, and sample image selection.
+4. **Spatial Enhancement & Histograms (`views/image_enhancement.py`)**
+   - ITU-R BT.601 grayscale conversion, brightness shift, centered contrast gain, YCrCb global histogram equalization, CLAHE, power-law gamma correction, wipe compare slider, pixel difference heatmap, and RGB/luminance histograms.
+5. **Sharpening (`views/image_sharpening.py`)**
+   - Laplacian second-order sharpening, unsharp masking, high-boost filtering, and Sobel gradient sharpening with live sharpness delta and difference heatmaps.
+6. **Spatial Filtering (`views/spatial_filtering.py`)**
+   - Mean (box), Gaussian, non-linear Median, and edge-preserving Bilateral filters with adjustable kernel sizes, sigmas, and pipeline chaining.
+7. **Frequency Domain Analysis (`views/frequency_analysis.py`)**
    - 2D DFT (`cv2.dft`), 2D FFT (`np.fft.fft2`), log-magnitude spectrum visualization, Ideal/Gaussian/Butterworth low-pass and high-pass filtering, and Inverse FFT reconstruction.
-8. **Image Compression & Wavelets (`pages/7_Image_Compression.py`)**
+8. **Image Compression & Wavelets (`views/image_compression.py`)**
    - Real JPEG DCT quality scaling (`5–95`) with buffer vs. compressed byte ratios, plus 2D Haar Discrete Wavelet Transform (`PyWavelets`) displaying `LL`, `LH`, `HL`, and `HH` sub-bands with detail thresholding and inverse reconstruction.
-9. **Segmentation, Edge Detection & Morphology (`pages/8`–`10`)**
+9. **Segmentation, Edge Detection & Morphology (`views/segmentation.py`, `views/edge_detection.py`, `views/morphology.py`)**
    - Thresholding: Global, Binary, Inverse Binary, Otsu automatic, Adaptive Mean, and Adaptive Gaussian.
    - Edge operators: Sobel, Prewitt, Roberts Cross, Laplacian (with optional LoG smoothing), and Canny hysteresis detection.
    - Morphology: Erosion, Dilation, Opening, and Closing using Rectangular, Elliptical, or Cross structuring elements.
-10. **Feature Extraction (`pages/11_Feature_Extraction.py`)**
+10. **Feature Extraction (`views/feature_extraction.py`)**
     - Extracts RGB/HSV statistics and 16-bin color histograms, Otsu-segmented contour geometry (area, perimeter, aspect ratio, circularity, bounding box, extent, solidity), and 32-level GLCM texture descriptors (contrast, homogeneity, energy, correlation, dissimilarity) with CSV export.
-11. **Classical Machine Learning (`pages/12_Machine_Learning.py`)**
+11. **Classical Machine Learning (`views/machine_learning.py`)**
     - Includes K-Means + 2D PCA visual exploration, an interactive labeling studio (`models/custom_labels.csv`), and leakage-free comparison of **K-Nearest Neighbours**, **Support Vector Machine**, **Decision Tree**, and **Random Forest** using scikit-learn `Pipeline(StandardScaler)` and `GroupShuffleSplit` on source image IDs.
-12. **Quality Evaluation & Reporting (`pages/13`–`14`)**
+12. **Quality Evaluation & Reporting (`views/evaluation.py`, `views/reports.py`)**
     - Tracks MSE, PSNR, SSIM, Variance of Laplacian sharpness, Sobel edge strength, dimensions, file size, compression ratio, and execution latency. Exports session PDFs, feature/evaluation CSVs, and processed PNGs.
 
 ---
@@ -51,14 +51,14 @@ A modular digital image processing and computer vision web application built wit
 
 ```text
 Digital-Image-Processing/
-├── app.py                          # Main dashboard & session initialization
+├── app.py                          # Main grouped st.navigation router & session bootstrap
 ├── requirements.txt                # Python package dependencies
 ├── .gitignore
 ├── .streamlit/config.toml          # Dark theme & server upload settings
 ├── assets/screenshots/             # Live UI screenshots
 ├── modules/                        # 15 modular CV, ML, and reporting backends
-├── utils/                          # Validators, metrics, Plotly visuals, session helpers
-├── pages/                          # 14 interactive Streamlit views
+├── utils/                          # Validators, metrics, wipe compare, pipeline state
+├── views/                          # 15 grouped studio workspace views
 ├── samples/                        # 24 curated sample PNGs for instant cloud/local demo
 ├── models/                         # Precomputed dataset audit, feature table & trained pipeline
 ├── outputs/                        # Temporary processed image outputs

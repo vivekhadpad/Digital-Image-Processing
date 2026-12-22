@@ -1,4 +1,4 @@
-# Helper functions for project paths, image conversion, and Streamlit session state
+# Helper functions for project paths, image conversion, session state, and pipeline chaining
 
 import os
 import time
@@ -19,7 +19,6 @@ for folder in (SAMPLES_DIR, MODELS_DIR, OUTPUTS_DIR, REPORTS_DIR):
 
 
 def bgr_to_rgb(bgr):
-    # OpenCV loads images as BGR, while Streamlit expects RGB
     if bgr.ndim == 2:
         return cv2.cvtColor(bgr, cv2.COLOR_GRAY2RGB)
     return cv2.cvtColor(bgr, cv2.COLOR_BGR2RGB)
@@ -33,7 +32,6 @@ def encode_png_bytes(bgr):
 
 
 def resize_for_working(bgr, max_dim=1280):
-    # Shrink very large images so web processing stays fast
     h, w = bgr.shape[:2]
     if max(h, w) <= max_dim:
         return bgr
@@ -44,7 +42,6 @@ def resize_for_working(bgr, max_dim=1280):
 
 
 def get_dataset_source_dir():
-    # Use local Dataset/ if present, otherwise use cloud samples/
     valid_exts = (".png", ".jpg", ".jpeg", ".bmp", ".tif", ".tiff")
     if os.path.isdir(DATASET_DIR):
         for fname in os.listdir(DATASET_DIR):
@@ -76,7 +73,6 @@ def list_sample_images(limit=None):
 
 
 def init_session_state():
-    # Create default keys in session_state once
     if "images_registry" not in st.session_state:
         st.session_state["images_registry"] = {}
     if "active_image_id" not in st.session_state:
@@ -92,13 +88,12 @@ def init_session_state():
     if "ml_predictions" not in st.session_state:
         st.session_state["ml_predictions"] = {}
 
-    # Load the first sample image automatically on first visit
     if st.session_state["active_image_id"] is None and not st.session_state.get("_autoload_attempted"):
         st.session_state["_autoload_attempted"] = True
         samples = list_sample_images(limit=1)
         if samples:
             try:
-                load_file_into_session(samples[0]["path"], samples[0]["filename"], source="dataset_sample")
+                load_file_into_session(samples[0]["path"], samples[0]["filename"], source="dataset")
             except Exception:
                 pass
 
@@ -114,8 +109,11 @@ def load_bytes_into_session(raw_bytes, filename, source="upload"):
     record = {
         "image_id": image_id,
         "source": source,
-        "bgr": work_bgr,
+        "bgr": work_bgr.copy(),
+        "base_bgr": work_bgr.copy(),
         "original_bgr": bgr,
+        "pipeline_steps": [],
+        "undo_stack": [],
         "working_width": int(work_bgr.shape[1]),
         "working_height": int(work_bgr.shape[0]),
         "loaded_at": time.strftime("%Y-%m-%d %H:%M:%S"),
@@ -127,7 +125,7 @@ def load_bytes_into_session(raw_bytes, filename, source="upload"):
     return record
 
 
-def load_file_into_session(path, filename, source="dataset_sample"):
+def load_file_into_session(path, filename, source="dataset"):
     with open(path, "rb") as fp:
         raw_bytes = fp.read()
     return load_bytes_into_session(raw_bytes, filename, source=source)
@@ -141,16 +139,47 @@ def get_active_record():
     return None
 
 
-def require_active_record(page_label="this module"):
+def commit_pipeline_step(rec, new_bgr, step_label):
+    # Save previous working image on undo stack so steps can be chained safely
+    rec.setdefault("undo_stack", []).append(rec["bgr"].copy())
+    rec.setdefault("pipeline_steps", []).append(step_label)
+    rec["bgr"] = new_bgr.copy()
+    rec["working_width"] = int(new_bgr.shape[1])
+    rec["working_height"] = int(new_bgr.shape[0])
+
+
+def undo_pipeline_step(rec):
+    stack = rec.get("undo_stack", [])
+    steps = rec.get("pipeline_steps", [])
+    if stack:
+        rec["bgr"] = stack.pop()
+        if steps:
+            steps.pop()
+        rec["working_width"] = int(rec["bgr"].shape[1])
+        rec["working_height"] = int(rec["bgr"].shape[0])
+        return True
+    return False
+
+
+def reset_pipeline(rec):
+    if "base_bgr" in rec:
+        rec["bgr"] = rec["base_bgr"].copy()
+        rec["working_width"] = int(rec["bgr"].shape[1])
+        rec["working_height"] = int(rec["bgr"].shape[0])
+    rec["pipeline_steps"] = []
+    rec["undo_stack"] = []
+
+
+def require_active_record(page_label="workspace"):
     init_session_state()
     reg = st.session_state["images_registry"]
     if not reg:
-        st.warning(f"No image loaded yet. Please upload an image in Image Acquisition to use {page_label}.")
+        st.warning("No image loaded. Open Image Acquisition to upload a file or load from the dataset.")
         st.stop()
 
     with st.sidebar:
         st.markdown("---")
-        st.markdown("**Active Workspace Image**")
+        st.markdown("**Active Image**")
         ids = list(reg.keys())
         labels = {}
         for iid in ids:
@@ -159,12 +188,22 @@ def require_active_record(page_label="this module"):
 
         current = st.session_state["active_image_id"]
         idx = ids.index(current) if current in ids else 0
-        chosen = st.selectbox("Select image", ids, index=idx, format_func=lambda x: labels[x], key=f"sidebar_img_{page_label}")
+        chosen = st.selectbox("Switch image", ids, index=idx, format_func=lambda x: labels[x], key=f"sb_img_{page_label}")
         st.session_state["active_image_id"] = chosen
 
     rec = reg[st.session_state["active_image_id"]]
+    steps = rec.get("pipeline_steps", [])
     with st.sidebar:
-        st.caption(f"Format: `{rec['format']}` · Channels: `{rec['channels']}` · Size: `{rec['file_size_kb']} KB`")
+        st.caption(f"{rec['format']} · {rec['working_width']}x{rec['working_height']} · {rec['file_size_kb']} KB")
+        if steps:
+            st.caption(f"Pipeline: {len(steps)} step(s) applied")
+            b1, b2 = st.columns(2)
+            if b1.button("Undo", key=f"undo_{page_label}", width="stretch"):
+                undo_pipeline_step(rec)
+                st.rerun()
+            if b2.button("Reset", key=f"reset_{page_label}", width="stretch"):
+                reset_pipeline(rec)
+                st.rerun()
     return rec
 
 

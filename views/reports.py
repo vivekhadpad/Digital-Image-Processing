@@ -1,4 +1,4 @@
-﻿# Page 14: Reports and Exports
+# Reports & Data Exports
 
 import os
 import time
@@ -11,13 +11,7 @@ from modules.reporting import (
 from utils.image_utils import REPORTS_DIR, encode_png_bytes, require_active_record
 from utils.visualizations import render_page_header
 
-st.set_page_config(page_title="Reports & Export", layout="wide")
-render_page_header(
-    "14. Report Generation & Exports",
-    "Download session PDF reports, system benchmark PDF, feature/evaluation CSV files, and processed PNGs.",
-)
-
-rec = require_active_record("Reports")
+rec = require_active_record("reports")
 latest_run = st.session_state.get("latest_result")
 features_map = st.session_state.get("extracted_features", {})
 active_features = features_map.get(rec["image_id"])
@@ -25,13 +19,19 @@ ml_res = st.session_state.get("ml_results")
 ml_pred = st.session_state.get("ml_predictions", {}).get(rec["image_id"])
 history = st.session_state.get("processing_history", [])
 
-c1, c2 = st.columns(2)
+render_page_header(
+    "Reports & Exports",
+    "Generate session PDF reports, download benchmark documents, and export CSV tables or PNG outputs.",
+    rec=rec,
+)
+
+c1, c2 = st.columns(2, gap="large")
 
 with c1:
-    st.subheader("1. Session PDF Report")
+    st.subheader("Session Analysis PDF")
     summary_note = st.text_area(
-        "Summary Note",
-        value="All images, feature tables, and quality metrics in this report came from the active processing run.",
+        "Report Notes",
+        value="Metrics, images, and feature values in this report reflect the active session run.",
     )
     if st.button("Generate Session PDF", type="primary"):
         pdf_name = f"Session_Report_{rec['image_id']}_{int(time.time())}.pdf"
@@ -47,14 +47,14 @@ with c1:
         )
         with open(pdf_path, "rb") as fp:
             st.session_state["last_session_pdf"] = (pdf_name, fp.read())
-        st.success(f"Generated `{pdf_name}`.")
+        st.success(f"Generated {pdf_name}")
 
     if "last_session_pdf" in st.session_state:
         fname, pdf_bytes = st.session_state["last_session_pdf"]
         st.download_button(label=f"Download {fname}", data=pdf_bytes, file_name=fname, mime="application/pdf")
 
 with c2:
-    st.subheader("2. Benchmark PDF & CSV Exports")
+    st.subheader("Benchmark & Data Exports")
     bench_pdf = os.path.join(REPORTS_DIR, "System_Benchmark_Report.pdf")
     if os.path.exists(bench_pdf):
         with open(bench_pdf, "rb") as fp:
@@ -64,9 +64,8 @@ with c2:
                 file_name="System_Benchmark_Report.pdf",
                 mime="application/pdf",
                 type="primary",
+                width="stretch",
             )
-    else:
-        st.info("Benchmark PDF not found in `reports/System_Benchmark_Report.pdf`.")
 
     if features_map:
         all_rows = []
@@ -79,6 +78,7 @@ with c2:
             data=features_to_csv_bytes(all_rows),
             file_name="extracted_features.csv",
             mime="text/csv",
+            width="stretch",
         )
 
     if history:
@@ -87,6 +87,7 @@ with c2:
             data=evaluation_history_to_csv_bytes(history),
             file_name="evaluation_metrics.csv",
             mime="text/csv",
+            width="stretch",
         )
 
     if latest_run is not None:
@@ -95,4 +96,5 @@ with c2:
             data=encode_png_bytes(latest_run["processed_bgr"]),
             file_name=f"processed_{rec['filename']}",
             mime="image/png",
+            width="stretch",
         )
